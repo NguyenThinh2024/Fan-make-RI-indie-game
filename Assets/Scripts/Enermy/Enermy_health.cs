@@ -25,4 +25,9 @@ public class Enermy_health : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    public float GetMaxHealth()
+    {
+        return maxHealth;
+    }
 }
