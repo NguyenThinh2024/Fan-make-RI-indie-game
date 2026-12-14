@@ -13,6 +13,8 @@ namespace Player_Model
         [Header("Load Settings")]
         [Tooltip("Player ID to load from GU_master.json")]
         public string targetPlayerId = "player_001";
+        [Tooltip("Kéo file Assets/Database/GU_master.json vào đây. BẮT BUỘC để bản build đọc được dữ liệu người chơi.")]
+        public TextAsset playerJson;
         public bool loadOnStart = true;
 
         [Header("Player Info")]
@@ -69,15 +71,24 @@ namespace Player_Model
 
         public void LoadFromJson(string targetPlayerId)
         {
-            string fullPath = Path.Combine(Application.dataPath, "..", JSON_PATH);
-            
-            if (!File.Exists(fullPath))
+            string jsonContent;
+            if (playerJson != null)
             {
-                Debug.LogError($"Cannot find GU_master.json at: {fullPath}");
-                return;
+                // Cách đúng: TextAsset được đóng gói vào bản build.
+                jsonContent = playerJson.text;
             }
-
-            string jsonContent = File.ReadAllText(fullPath);
+            else
+            {
+                // Dự phòng cũ: chỉ chạy được trong Editor (bản build không có thư mục Assets/).
+                string fullPath = Path.Combine(Application.dataPath, "..", JSON_PATH);
+                if (!File.Exists(fullPath))
+                {
+                    Debug.LogError($"Chưa gán playerJson trên PlayerData và không tìm thấy {fullPath}");
+                    return;
+                }
+                Debug.LogWarning("PlayerData: đang đọc JSON từ đường dẫn Assets/ — hãy gán playerJson trong Inspector để bản build chạy được.");
+                jsonContent = File.ReadAllText(fullPath);
+            }
             Player_json[] players = JsonHelper.FromJson<Player_json>(jsonContent);
             
             foreach (var player in players)

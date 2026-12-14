@@ -1,7 +1,5 @@
 using UnityEngine;
 using Enemy_SO_Model;
-using UnityEngine.XR;
-using Unity.VisualScripting;
 using Player_Model;
 
 public class Enermy_movement : MonoBehaviour

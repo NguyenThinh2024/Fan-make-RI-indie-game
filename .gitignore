@@ -20,3 +20,13 @@
 # OS files
 .DS_Store
 Thumbs.db
+
+# Thêm bởi refactor giai đoạn 0
+[Uu]ser[Ss]ettings/
+.vs/
+.vscode/
+*.slnx
+[Rr]ecordings/
+crashlytics-build.properties
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta

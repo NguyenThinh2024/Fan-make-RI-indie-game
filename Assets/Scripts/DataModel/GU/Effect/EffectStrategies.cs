@@ -16,10 +16,9 @@ namespace Gu_Effect_Systems
 
         public void Execute(GameObject target, EffectContext context)
         {
-            if (CanExecute(target ) == false)
+            if (!CanExecute(target))
             {
-                // Implement damage logic here
-                Debug.Log($"Executing Damage effect on {target.name} with value {context.value}");
+                Debug.LogWarning("DamageEffectStrategy: target is null, skip.");
                 return;
             }
 

@@ -1,3 +1,5 @@
+// Editor-only: không biên dịch vào bản build. TODO: chuyển vào thư mục Editor/ (giai đoạn 2)
+#if UNITY_EDITOR
 using UnityEngine;
 using UnityEditor;
 using System.IO;
@@ -85,3 +87,4 @@ public class Aptitude_importer : EditorWindow
         }
     }
 }
+#endif
